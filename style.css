@@ -1,0 +1,53 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background-color: rgb(70, 95, 95);
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    background-color: rgb(46, 46, 47);
+    padding: 2rem;
+    color: white;
+    font-size: 2rem;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.numberContainer {
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 50px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle {
+    background-color: rgb(171, 53, 17);
+    width: clamp(45px, 8vw, 70px);
+    height: clamp(45px, 8vw, 70px);
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    color: white;
+    font-size: clamp(1rem, 3vw, 2rem);
+    cursor: grab;
+    &:hover{
+       transform: scale(1.1);
+       transition: .2s;
+    }
+}
