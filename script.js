@@ -2,9 +2,9 @@ let timerValue=document.querySelector('.timerValue')
 let targetValue=document.querySelector('.targetValue')
 let scoreValue=document.querySelector('.scoreValue')
 let numberContainer=document.querySelector('.numberContainer')
-let numberOfCircle=50;
+let numberOfCircle=window.innerWidth <= 768 ? 20 : 60;
 let target;
-let timer=5;
+let timer=20;
 let Interval;
 
 
@@ -20,7 +20,7 @@ function resetGame(){
 
 
 function resetTimer(){
-    timer=5;
+    timer=20;
     timerValue.innerText=timer
 }
 
@@ -32,7 +32,7 @@ function startTimer(){
         if(timer<=0){
             clearInterval(Interval);
             numberContainer.innerHTML=
-            `<div class="restart"> GameOver 😒 
+            `<div class="restart"> Game Over !
             <button onclick=resetGame()>
                     Restart
             </button>`
