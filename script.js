@@ -14,7 +14,12 @@ let timer=5;
     let Interval;
     Interval=setInterval(()=>{
         if(timer<=0){
-            clearInterval(Interval)
+            clearInterval(Interval);
+            numberContainer.innerHTML=
+            `<div class="restart"> GameOver 😒 
+            <button>
+                    Restart
+            </button>`
             return;
         }
         timer--;
