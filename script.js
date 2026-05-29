@@ -5,26 +5,45 @@ let numberContainer=document.querySelector('.numberContainer')
 let numberOfCircle=50;
 let target;
 let timer=5;
+let Interval;
 
 
+resetGame();
+
+function resetGame(){
+    generateNumbers();
+     generateTarget();
+     resetTimer();
+     startTimer();
+     scoreValue.innerText=0;
+}
 
 
+function resetTimer(){
+    timer=5;
+    timerValue.innerText=timer
+}
 
 
-    let Interval;
+function startTimer(){
+    clearInterval(Interval);
+    
     Interval=setInterval(()=>{
         if(timer<=0){
             clearInterval(Interval);
             numberContainer.innerHTML=
             `<div class="restart"> GameOver 😒 
-            <button>
+            <button onclick=resetGame()>
                     Restart
             </button>`
             return;
+
         }
         timer--;
         timerValue.innerText=timer
 },1000)
+}
+
 
 
 function generateTarget(){
@@ -32,10 +51,10 @@ function generateTarget(){
     targetValue.innerText=target
 }
 
- generateTarget();
+ 
 
 function generateNumbers(){
-
+    numberContainer.innerHTML='';
     for(let i=1;i<=numberOfCircle;i++){
         let div=document.createElement('div')
         div.className='circle'
@@ -46,10 +65,9 @@ function generateNumbers(){
         numberContainer.append(div)
     }
 }
-generateNumbers();
+
 
 numberContainer.addEventListener('click',function(event){
-    numberContainer.innerHTML=``
     let number=Number(event.target.innerText)
    if(number===target){
     let sv=Number(scoreValue.innerText)
