@@ -1,0 +1,56 @@
+let timerValue=document.querySelector('.timerValue')
+let targetValue=document.querySelector('.targetValue')
+let scoreValue=document.querySelector('.scoreValue')
+let numberContainer=document.querySelector('.numberContainer')
+let numberOfCircle=50;
+let target;
+let timer=5;
+
+
+
+
+
+
+    let Interval;
+    Interval=setInterval(()=>{
+        if(timer<=0){
+            clearInterval(Interval)
+            return;
+        }
+        timer--;
+        timerValue.innerText=timer
+},1000)
+
+
+function generateTarget(){
+    target=Math.ceil(Math.random()*10)
+    targetValue.innerText=target
+}
+
+ generateTarget();
+
+function generateNumbers(){
+
+    for(let i=1;i<=numberOfCircle;i++){
+        let div=document.createElement('div')
+        div.className='circle'
+        let number=Math.ceil(Math.random()*10)
+        div.innerText=number;
+       
+
+        numberContainer.append(div)
+    }
+}
+generateNumbers();
+
+numberContainer.addEventListener('click',function(event){
+    numberContainer.innerHTML=``
+    let number=Number(event.target.innerText)
+   if(number===target){
+    let sv=Number(scoreValue.innerText)
+    sv+=10;
+    scoreValue.innerText=sv;
+   }
+   generateTarget();
+   generateNumbers();
+})
